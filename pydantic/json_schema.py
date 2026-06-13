@@ -697,6 +697,12 @@ class GenerateJsonSchema:
             max_digits = schema.get('max_digits')
             decimal_places = schema.get('decimal_places')
 
+            # `pydantic-core` serializes `Decimal` via `str(...)`, which emits scientific notation for some
+            # values (e.g. `str(Decimal('0.0000001')) == '1E-7'`). Allow an optional exponent so the
+            # serialization pattern accepts the model's own dumped output (see issue #13089). The lookbehind
+            # keeps a bare exponent (e.g. `'E5'`) from matching when no mantissa digit precedes it.
+            exponent = r'(?:(?<=\d)[eE][+-]?\d+)?'
+
             pattern = (
                 r'^(?!^[-+.]*$)[+-]?0*'  # check it is not empty string and not one or sequence of ".+-" characters.
             )
@@ -726,11 +732,11 @@ class GenerateJsonSchema:
 
             # Case 3: Only decimal_places is set
             elif max_digits is None and decimal_places is not None:
-                pattern += rf'\d*\.?\d{{0,{decimal_places}}}0*$'
+                pattern += rf'\d*\.?\d{{0,{decimal_places}}}0*{exponent}$'
 
             # Case 4: Both are None (no restrictions)
             else:
-                pattern += r'\d*\.?\d*$'  # look for arbitrary integer or decimal
+                pattern += rf'\d*\.?\d*{exponent}$'  # look for arbitrary integer or decimal
 
             return pattern
 

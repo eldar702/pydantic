@@ -530,7 +530,7 @@ def test_decimal_json_schema():
                     {'type': 'number'},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ],
                 'default': '12.34',
@@ -547,7 +547,7 @@ def test_decimal_json_schema():
                 'default': '12.34',
                 'title': 'B',
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
         },
         'title': 'Model',
@@ -1071,7 +1071,7 @@ def test_special_decimal_types(field_type, expected_schema):
                     {'type': 'number'},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ],
                 'title': 'A',
@@ -2038,7 +2038,7 @@ def test_docstring(docstring, description):
                     {'exclusiveMinimum': 2.0, 'type': 'number'},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ]
             },
@@ -2051,7 +2051,7 @@ def test_docstring(docstring, description):
                     {'type': 'number', 'exclusiveMaximum': 5},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ]
             },
@@ -2064,7 +2064,7 @@ def test_docstring(docstring, description):
                     {'type': 'number', 'minimum': 2},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ]
             },
@@ -2077,7 +2077,7 @@ def test_docstring(docstring, description):
                     {'type': 'number', 'maximum': 5},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ]
             },
@@ -2090,7 +2090,7 @@ def test_docstring(docstring, description):
                     {'type': 'number', 'multipleOf': 5},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ]
             },
@@ -2139,7 +2139,7 @@ def test_constraints_schema_validation(kwargs, type_, expected_extra):
             Decimal,
             {
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
         ),
         (
@@ -2147,7 +2147,7 @@ def test_constraints_schema_validation(kwargs, type_, expected_extra):
             Decimal,
             {
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
         ),
         (
@@ -2155,7 +2155,7 @@ def test_constraints_schema_validation(kwargs, type_, expected_extra):
             Decimal,
             {
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
         ),
         (
@@ -2163,7 +2163,7 @@ def test_constraints_schema_validation(kwargs, type_, expected_extra):
             Decimal,
             {
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
         ),
         (
@@ -2171,7 +2171,7 @@ def test_constraints_schema_validation(kwargs, type_, expected_extra):
             Decimal,
             {
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
         ),
     ],
@@ -5976,14 +5976,14 @@ def test_generate_definitions_for_no_ref_schemas():
         {
             ('Decimal', 'serialization'): {
                 'type': 'string',
-                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
             },
             ('Decimal', 'validation'): {
                 'anyOf': [
                     {'type': 'number'},
                     {
                         'type': 'string',
-                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$',
+                        'pattern': '^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*(?:(?<=\\d)[eE][+-]?\\d+)?$',
                     },
                 ]
             },
@@ -7175,6 +7175,47 @@ def test_decimal_pattern_reject_invalid_not_numerical_values_with_decimal_places
 ) -> None:
     pattern = get_decimal_pattern()
     assert re.fullmatch(pattern, invalid_decimal) is None
+
+
+@pytest.mark.parametrize(
+    'valid_decimal',
+    # `str(Decimal(...))` (which `pydantic-core` uses to serialize) emits scientific notation for
+    # small/large values, so the serialization-mode pattern must accept an exponent suffix.
+    ['1E-7', '1E+25', '-1E-7', '1.5E+3', '0E+1', '1e-7', '1E+7'],
+)
+def test_decimal_pattern_accepts_scientific_notation(valid_decimal, get_decimal_pattern) -> None:
+    pattern = get_decimal_pattern()
+
+    assert re.fullmatch(pattern, valid_decimal) is not None
+
+
+@pytest.mark.parametrize('invalid_decimal', ['1E', '1e', '1E+', '1E-', '1Ee5', 'E5', '1E5.0'])
+def test_decimal_pattern_rejects_malformed_scientific_notation(invalid_decimal, get_decimal_pattern) -> None:
+    pattern = get_decimal_pattern()
+
+    assert re.fullmatch(pattern, invalid_decimal) is None
+
+
+@pytest.mark.parametrize(
+    'decimal_value', ['0.0000001', '1E-7', '12345678', '-0.0000001', '0', '99999999999999999999999']
+)
+def test_decimal_serialization_schema_pattern_matches_serialized_output(decimal_value) -> None:
+    """The serialization-mode JSON schema pattern must accept the model's own ``model_dump_json`` output.
+
+    Regression test for https://github.com/pydantic/pydantic/issues/13089: ``pydantic-core`` serializes
+    ``Decimal`` via ``str(...)``, which produces scientific notation (e.g. ``'1E-7'``) for some values, but
+    the generated serialization pattern previously rejected those strings.
+    """
+
+    class Model(BaseModel):
+        value: Decimal
+
+    schema = Model.model_json_schema(mode='serialization')
+    pattern = schema['properties']['value']['pattern']
+
+    serialized = json.loads(Model(value=Decimal(decimal_value)).model_dump_json())['value']
+
+    assert re.match(pattern, serialized) is not None, f'pattern {pattern!r} rejected serialized output {serialized!r}'
 
 
 def test_union_format_primitive_type_array() -> None:
